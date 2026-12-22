@@ -1,3 +1,7 @@
+/* ==========================================================================
+   RATTLES OF SHILOH MINISTRY - LUXURY EMERALD & FOREST DESIGN SYSTEM
+   ========================================================================== */
+
 @import url('https://googleapis.com');
 
 :root {
@@ -15,11 +19,12 @@
   --border-light: #E5E7EB;
   --sidebar-width: 285px;
   --header-mobile-height: 70px;
-  --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition: all 0.3s ease;
   --shadow-sm: 0 4px 20px rgba(6, 78, 59, 0.05);
   --shadow-lg: 0 20px 40px rgba(6, 78, 59, 0.12);
 }
 
+/* 1. RESET & BASE TYPOGRAPHY */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -39,7 +44,7 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, .serif {
+h1, h2, h3, h4, h5 {
   font-family: 'Cormorant Garamond', Georgia, serif;
   color: var(--forest);
   line-height: 1.2;
@@ -57,7 +62,7 @@ img {
   display: block;
 }
 
-/* LEFT SIDEBAR NAVIGATION */
+/* 2. LEFT SIDEBAR NAVIGATION */
 .sidebar {
   position: fixed;
   top: 0;
@@ -72,7 +77,7 @@ img {
   padding: 2.25rem 1.75rem;
   z-index: 1000;
   box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
-  transition: transform 0.4s ease;
+  transition: transform 0.35s ease;
   overflow-y: auto;
 }
 
@@ -130,7 +135,6 @@ img {
 .nav-links a {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
   padding: 0.8rem 1rem;
   border-radius: 8px;
   font-size: 0.94rem;
@@ -182,10 +186,9 @@ img {
 
 .sidebar-socials a:hover {
   background: var(--emerald);
-  transform: translateY(-2px);
 }
 
-/* Mobile Header */
+/* 3. MOBILE TOPBAR & HAMBURGER */
 .mobile-topbar {
   display: none;
   position: fixed;
@@ -231,7 +234,7 @@ img {
   z-index: 998;
 }
 
-/* MAIN CONTENT */
+/* 4. MAIN LAYOUT & CONTAINERS */
 .main-wrapper {
   margin-left: var(--sidebar-width);
   min-height: 100vh;
@@ -289,7 +292,7 @@ img {
   margin: 1.25rem 0 1.75rem;
 }
 
-/* Buttons */
+/* 5. BUTTONS */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -348,7 +351,7 @@ img {
   transform: translateY(-2px);
 }
 
-/* HERO & BANNERS */
+/* 6. HERO & SUB-PAGE BANNERS */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -450,7 +453,7 @@ img {
   font-size: 1.08rem;
 }
 
-/* ALTERNATING LEFT-RIGHT SECTIONS */
+/* 7. ALTERNATING LEFT-RIGHT SECTIONS */
 .alt-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -509,7 +512,7 @@ img {
   margin-top: 2px;
 }
 
-/* SCHEDULE STRIP & CARDS */
+/* 8. SCHEDULE STRIP & CARDS */
 .service-strip {
   background: var(--forest);
   color: #FFFFFF;
@@ -522,22 +525,20 @@ img {
 }
 
 .service-item {
-  border-left: 2px solid var(--emerald);
-  padding-left: 1.25rem;
+    border-left: 2px solid var(--emerald);
+padding-left: 1.25rem;
 }
-
 .service-item h4 {
-  color: #FFFFFF;
-  font-size: 1.4rem;
-  margin-bottom: 0.3rem;
+color: #FFFFFF;
+font-size: 1.4rem;
+margin-bottom: 0.3rem;
 }
-
 .service-item span {
-  color: var(--emerald);
-  font-weight: 600;
-  font-size: 0.92rem;
-  display: block;
-  margin-bottom: 0.35rem;
+color: var(--emerald);
+font-weight: 600;
+font-size: 0.92rem;
+display: block;
+margin-bottom: 0.35rem;
 }
 .service-item p {
 font-size: 0.88rem;
@@ -582,7 +583,7 @@ padding: 0.55rem 0.85rem;
 border-radius: 6px;
 border-left: 3px solid var(--emerald);
 }
-/* ROSTER SEARCH & WARFARE ORCHESTRA */
+/* 9. ROSTER FILTER TABS, SEARCH & WARFARE ORCHESTRA */
 .roster-box {
 background: var(--bg-card);
 padding: 2.25rem;
@@ -590,6 +591,29 @@ border-radius: 12px;
 border: 1px solid var(--border-light);
 box-shadow: var(--shadow-sm);
 margin-bottom: 2.5rem;
+}
+.roster-tabs {
+display: flex;
+flex-wrap: wrap;
+gap: 0.6rem;
+margin-bottom: 1.25rem;
+}
+.roster-tab-btn {
+padding: 0.55rem 1.15rem;
+border-radius: 50px;
+border: 1.5px solid var(--forest);
+background: #FFFFFF;
+color: var(--forest);
+font-family: inherit;
+font-weight: 600;
+font-size: 0.85rem;
+cursor: pointer;
+transition: var(--transition);
+}
+.roster-tab-btn:hover,
+.roster-tab-btn.active {
+background: var(--forest);
+color: #FFFFFF;
 }
 .search-box {
 width: 100%;
@@ -620,11 +644,17 @@ border: 1px solid rgba(6, 78, 59, 0.18);
 font-size: 0.9rem;
 font-weight: 600;
 color: var(--forest);
+cursor: pointer;
 transition: var(--transition);
 }
 .group-item:hover {
 background: var(--forest);
 color: #FFFFFF;
+}
+.group-item.highlight {
+background: var(--emerald);
+color: #FFFFFF;
+border-color: var(--emerald-hover);
 }
 .warfare-banner {
 background: var(--forest);
@@ -674,7 +704,7 @@ font-size: 0.9rem;
 color: #FFFFFF;
 }
 .orchestra-grid li strong { color: #6EE7B7; }
-/* GALLERY & TIKTOK */
+/* 10. GALLERY & TIKTOK */
 .gallery-grid {
 display: grid;
 grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -715,7 +745,7 @@ padding: 0.5rem;
 border: 1px solid var(--border-light);
 box-shadow: var(--shadow-sm);
 }
-/* CONTACT & MAP */
+/* 11. CONTACT FORM & GOOGLE MAP */
 .contact-grid {
 display: grid;
 grid-template-columns: 1.1fr 0.9fr;
@@ -785,7 +815,7 @@ height: 320px;
 border: 0;
 display: block;
 }
-/* FOOTER */
+/* 12. MULTI-COLUMN FOOTER */
 .footer {
 background-color: var(--forest-deep);
 color: rgba(255, 255, 255, 0.82);
@@ -830,7 +860,7 @@ gap: 1rem;
 font-size: 0.84rem;
 color: rgba(255, 255, 255, 0.6);
 }
-/* BACK TO TOP & SAFE REVEAL */
+/* 13. BACK TO TOP & SAFE VISIBILITY */
 .back-to-top {
 position: fixed;
 bottom: 2rem;
@@ -855,6 +885,7 @@ z-index: 900;
 opacity: 1;
 transform: translateY(0);
 }
+/* 14. RESPONSIVE MEDIA QUERIES */
 @media (max-width: 1024px) {
 .grid-3, .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }

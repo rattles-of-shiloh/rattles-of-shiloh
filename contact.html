@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit &amp; Invite Us | Rattles of Shiloh Ministry - Juja</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Mobile Topbar -->
+  <header class="mobile-topbar">
+    <a href="index.html" class="brand-title" style="font-size: 1.35rem;">Rattles of Shiloh</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Left Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <a href="index.html" class="brand">
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="Rattles of Shiloh Logo" onerror="this.src='https://picsum.photos'" />
+        </div>
+        <span class="brand-title">Rattles of Shiloh</span>
+        <span class="brand-subtitle">Creative Worship Ministry</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Team &amp; Roster</a></li>
+        <li><a href="ministries.html">Departments &amp; Media</a></li>
+        <li><a href="contact.html" class="active">Visit &amp; Invite Us</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>
+        <strong>Kenyatta Road, Juja</strong><br />
+        Basil St, Next to Heshima Court<br />
+        Mon &amp; Wed: 6:45 PM &bull; Sat: 3:00 PM
+      </p>
+      <div class="sidebar-socials">
+        <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+
+    <!-- Page Banner -->
+    <section class="page-banner" style="background-image: url('https://picsum.photos');">
+      <div class="page-banner-content reveal">
+        <span class="hero-badge">Kenyatta Road &bull; Juja, Kenya</span>
+        <h1>Visit &amp; Invite Our Ministry</h1>
+        <p>Join us for fellowship and rehearsals, or invite Rattles of Shiloh to minister at your church or crusade.</p>
+      </div>
+    </section>
+
+    <!-- Contact Form & Google Maps Section -->
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- Left Column: Validated Ministry Form -->
+          <div class="form-card reveal">
+            <span class="eyebrow">Ministry Desk</span>
+            <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Connect With Rattles of Shiloh</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.75rem; font-size: 0.95rem;">
+              Whether you would like to invite our dance, drama, spoken word, or orchestral teams to minister,
+              or join us during rehearsals at Kenyatta Road, send us a message below.
+            </p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="fullName">Your Name / Church or Organization *</label>
+                <input type="text" id="fullName" class="form-control" placeholder="e.g., Grace Fellowship Juja" />
+                <span class="error-msg">Please enter your name or organization (at least 2 characters).</span>
+              </div>
+
+              <div class="form-group">
+                <label for="emailAddress">Email Address *</label>
+                <input type="email" id="emailAddress" class="form-control" placeholder="you@example.com" />
+                <span class="error-msg">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryTopic">Purpose of Message *</label>
+                <select id="inquiryTopic" class="form-control">
+                  <option value="">Select a topic...</option>
+                  <option value="invitation">Invite Rattles of Shiloh to Minister (Crusade / Service)</option>
+                  <option value="join">Join Rehearsals at Kenyatta Road</option>
+                  <option value="prayer">Prayer Request for Intercessory Team</option>
+                  <option value="general">General Ministry Inquiry</option>
+                </select>
+                <span class="error-msg">Please select a topic.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="messageBody">Event Details or Message *</label>
+                <textarea id="messageBody" rows="5" class="form-control" placeholder="Include event dates, venue, or how we can serve together..."></textarea>
+                <span class="error-msg">Please enter a message of at least 10 characters.</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+              <div id="contactFeedback" class="form-feedback"></div>
+            </form>
+          </div>
+
+          <!-- Right Column: Juja Location Info, TikTok CTA & Google Maps Embed -->
+          <div class="reveal">
+            <span class="eyebrow">Rehearsal Venue &amp; Directions</span>
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Find Us at Kenyatta Road</h2>
+            <p style="margin-bottom: 1.25rem;">
+              We gather regularly at Kenyatta Road in Juja to pray, align spiritually, and rehearse our
+              choreography, skits, spoken word, and orchestral pieces.
+            </p>
+
+            <ul class="feature-list">
+              <li><strong>Location:</strong> Basil Street, Next to Heshima Court, Kenyatta Road, Juja, Kenya</li>
+              <li><strong>Mondays:</strong> 6:45 PM – 8:20 PM</li>
+              <li><strong>Wednesdays:</strong> 6:45 PM – 8:15 PM</li>
+              <li><strong>Saturdays:</strong> 3:00 PM – 6:00 PM</li>
+            </ul>
+
+            <div style="display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; background: var(--bg-card); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-light);">
+              <img src="shii-jpg.jpeg" alt="Rattles of Shiloh" style="width: 64px; height: 64px; border-radius: 8px; object-fit: cover;" onerror="this.style.display='none'" />
+              <div>
+                <strong style="color: var(--forest); display: block; margin-bottom: 0.25rem;">Follow Our Ministrations</strong>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok" style="padding: 0.5rem 1.1rem; font-size: 0.84rem;">
+                  @shila_chirchir on TikTok
+                </a>
+              </div>
+            </div>
+
+            <div class="map-wrapper">
+              <iframe
+                title="Rattles of Shiloh - Kenyatta Road, Juja, Kenya"
+                src="https://google.com"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Column Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>Rattles of Shiloh</h4>
+            <p>
+              A Christian creative dance, music, and arts ministry sounding a loud rumble of
+              praise at Kenyatta Road, Juja, Kenya (Ezekiel 3:12).
+            </p>
+            <div class="sidebar-socials">
+              <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+              <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+              <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+
+          <div>
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">Team &amp; Roster</a></li>
+              <li><a href="ministries.html">Departments &amp; Media</a></li>
+              <li><a href="contact.html">Visit &amp; Invite Us</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Rehearsal Venue</h4>
+            <ul class="footer-links">
+              <li>Basil Street, Next to Heshima Court</li>
+              <li>Kenyatta Road, Juja, Kenya</li>
+              <li>Mon &amp; Wed: 6:45 PM</li>
+              <li>Sat: 3:00 PM – 6:00 PM</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Ministry Updates</h4>
+            <p>Stay informed on upcoming crusades, ministrations, and fellowship events.</p>
+            <form class="newsletter-form" novalidate>
+              <div class="newsletter-input-group">
+                <input type="email" placeholder="Your email address" required />
+                <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.2rem;">Join</button>
+              </div>
+              <span class="newsletter-msg"></span>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Rattles of Shiloh Ministry. All Rights Reserved.</span>
+          <span>Kenyatta Road, Juja, Kenya &bull; Ezekiel 3:12</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">

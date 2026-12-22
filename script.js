@@ -1,14 +1,15 @@
 /* ==========================================================================
-   RATTLES OF SHILOH MINISTRY - INTERACTIVE FUNCTIONALITY
+   RATTLES OF SHILOH MINISTRY - UNIFIED INTERACTIVE SCRIPT
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
-  /* 1. Responsive Hamburger Mobile Menu */
-  const hamburger = document.getElementById('hamburgerBtn');
-  const sidebar = document.getElementById('sidebar');
-  const overlay = document.getElementById('sidebarOverlay');
+document.addEventListener('DOMContentLoaded', function () {
+  /* 1. MOBILE HAMBURGER MENU */
+  var hamburger = document.getElementById('hamburgerBtn');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sidebarOverlay');
 
   function toggleMenu() {
+    if (!hamburger || !sidebar || !overlay) return;
     hamburger.classList.toggle('open');
     sidebar.classList.toggle('open');
     overlay.classList.toggle('open');
@@ -18,8 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
     hamburger.addEventListener('click', toggleMenu);
     overlay.addEventListener('click', toggleMenu);
 
-    sidebar.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
+    sidebar.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
         if (window.innerWidth <= 860 && sidebar.classList.contains('open')) {
           toggleMenu();
         }
@@ -27,127 +28,140 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 2. Live Member Roster Search Filter */
-  const memberSearch = document.getElementById('memberSearch');
-  const rosterContainer = document.getElementById('rosterContainer');
-  const noResultsMessage = document.getElementById('noResultsMessage');
+  /* 2. ROSTER FILTER TABS & LIVE SEARCH (about.html) */
+  var tabButtons = document.querySelectorAll('.roster-tab-btn');
+  var searchInput = document.getElementById('memberSearch');
+  var members = document.querySelectorAll('#rosterContainer .group-item');
+  var noResults = document.getElementById('noResultsMessage');
+  var activeFilter = 'all';
 
-  if (memberSearch && rosterContainer) {
-    memberSearch.addEventListener('input', () => {
-      const query = memberSearch.value.trim().toLowerCase();
-      const members = rosterContainer.querySelectorAll('.group-item');
-      let visibleCount = 0;
+  function applyRosterFilter() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var visible = 0;
 
-      members.forEach(member => {
-        const name = member.textContent.toLowerCase();
-        if (name.includes(query)) {
-          member.style.display = 'inline-block';
-          visibleCount++;
-        } else {
-          member.style.display = 'none';
-        }
-      });
+    members.forEach(function (member) {
+      var name = member.textContent.trim().toLowerCase();
+      var dept = member.getAttribute('data-dept') || '';
+      var matchesTab = activeFilter === 'all' || dept.indexOf(activeFilter) !== -1;
+      var matchesSearch = name.indexOf(query) !== -1;
 
-      if (noResultsMessage) {
-        noResultsMessage.style.display = visibleCount === 0 ? 'block' : 'none';
-      }
-    });
-  }
-
-  /* 3. Fade-in Animations on Scroll (Intersection Observer) */
-  const revealElements = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-  );
-
-  revealElements.forEach(el => revealObserver.observe(el));
-
-  /* 4. Back to Top Button */
-  const backToTopBtn = document.getElementById('backToTop');
-  if (backToTopBtn) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 400) {
-        backToTopBtn.classList.add('visible');
+      if (matchesTab && matchesSearch) {
+        member.style.display = 'inline-block';
+        visible++;
       } else {
-        backToTopBtn.classList.remove('visible');
+        member.style.display = 'none';
       }
     });
 
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (noResults) {
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+  }
+
+  if (tabButtons.length > 0) {
+    tabButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tabButtons.forEach(function (b) {
+          b.classList.remove('active');
+        });
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter');
+        applyRosterFilter();
+      });
     });
   }
 
-  /* 5. Newsletter Subscription Form */
-  const newsletterForms = document.querySelectorAll('.newsletter-form');
-  newsletterForms.forEach(form => {
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const input = form.querySelector('input[type="email"]');
-      const msg = form.querySelector('.newsletter-msg');
-      const emailVal = input.value.trim();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (searchInput) {
+    searchInput.addEventListener('input', applyRosterFilter);
+  }
 
-      if (!emailRegex.test(emailVal)) {
+  if (members.length > 0) {
+    members.forEach(function (member) {
+      member.addEventListener('click', function () {
+        member.classList.toggle('highlight');
+      });
+    });
+  }
+
+  /* 3. CONTACT & INVITATION FORM VALIDATION (contact.html) */
+  var contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var nameField = document.getElementById('fullName');
+      var emailField = document.getElementById('emailAddress');
+      var topicField = document.getElementById('inquiryTopic');
+      var messageField = document.getElementById('messageBody');
+      var feedback = document.getElementById('contactFeedback');
+
+      var nameVal = nameField ? nameField.value.trim() : '';
+      var emailVal = emailField ? emailField.value.trim() : '';
+      var topicVal = topicField ? topicField.value : '';
+      var msgVal = messageField ? messageField.value.trim() : '';
+
+      var valid = true;
+
+      function setInvalid(field, isInvalid) {
+        if (!field) return;
+        var group = field.closest('.form-group');
+        if (group) {
+          group.classList.toggle('invalid', isInvalid);
+        }
+        if (isInvalid) {
+          valid = false;
+        }
+      }
+
+      setInvalid(nameField, nameVal.length < 2);
+      setInvalid(emailField, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal));
+      setInvalid(topicField, topicVal === '');
+      setInvalid(messageField, msgVal.length < 10);
+
+      if (feedback) {
+        if (valid) {
+          feedback.className = 'form-feedback success';
+          feedback.style.display = 'block';
+          feedback.textContent =
+            'May the glory of the Lord be praised! Thank you, ' +
+            nameVal +
+            '. Your message has been received by Rattles of Shiloh Ministry (Kenyatta Road, Juja).';
+          contactForm.reset();
+        } else {
+          feedback.style.display = 'none';
+        }
+      }
+    });
+  }
+
+  /* 4. NEWSLETTER SUBSCRIPTION FORMS (All Pages) */
+  document.querySelectorAll('.newsletter-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      var msg = form.querySelector('.newsletter-msg');
+      if (!input || !msg) return;
+
+      var emailVal = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
         msg.style.color = '#FCA5A5';
         msg.textContent = 'Please enter a valid email address.';
-        return;
+      } else {
+        msg.style.color = '#6EE7B7';
+        msg.textContent = 'Thank you for subscribing to Rattles of Shiloh updates!';
+        input.value = '';
       }
-
-      msg.style.color = '#6EE7B7';
-      msg.textContent = 'Thank you for connecting with Rattles of Shiloh Ministry!';
-      input.value = '';
     });
   });
 
-  /* 6. Contact & Ministry Invitation Form Validation */
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', e => {
-      e.preventDefault();
-      let isValid = true;
-
-      const nameField = document.getElementById('fullName');
-      const emailField = document.getElementById('emailAddress');
-      const topicField = document.getElementById('inquiryTopic');
-      const messageField = document.getElementById('messageBody');
-      const feedbackBox = document.getElementById('contactFeedback');
-
-      const setFieldState = (field, valid) => {
-        const group = field.closest('.form-group');
-        if (!valid) {
-          group.classList.add('invalid');
-          isValid = false;
-        } else {
-          group.classList.remove('invalid');
-        }
-      };
-
-      setFieldState(nameField, nameField.value.trim().length >= 2);
-      setFieldState(
-        emailField,
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())
-      );
-      setFieldState(topicField, topicField.value !== '');
-      setFieldState(messageField, messageField.value.trim().length >= 10);
-
-      if (isValid) {
-        feedbackBox.className = 'form-feedback success';
-        feedbackBox.textContent =
-          'May the glory of the Lord be praised! Your message has been received by Rattles of Shiloh Ministry. Our team at Kenyatta Road will respond shortly.';
-        contactForm.reset();
-      } else {
-        feedbackBox.className = 'form-feedback';
-        feedbackBox.style.display = 'none';
-      }
+  /* 5. BACK TO TOP BUTTON */
+  var backToTop = document.getElementById('backToTop');
+  if (backToTop) {
+    window.addEventListener('scroll', function () {
+      backToTop.classList.toggle('visible', window.scrollY > 300);
+    });
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 });
